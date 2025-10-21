@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemraj's Exciting Age Calculator</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  h1 {
+    color: #333;
+    font-size: 2em;
+  }
+  input {
+    padding: 12px;
+    margin: 5px;
+    width: 100px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+  }
+  button {
+    padding: 12px 25px;
+    margin-top: 10px;
+    font-size: 1em;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: #6a11cb;
+    color: white;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #2575fc;
+  }
+  #result {
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: #333;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.7);
+    min-width: 300px;
+    transition: all 0.5s ease;
+    position: relative;
+    z-index: 1;
+  }
+  /* Confetti pieces */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    top: 0;
+    animation: fall 3s linear forwards;
+    opacity: 0.8;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(800px) rotate(720deg); }
+  }
+</style>
+</head>
+<body>
+
+<h1>Hemraj's Exciting Age Calculator</h1>
+<p>Enter your birth date:</p>
+
+<input type="number" id="year" placeholder="YYYY" min="1900" max="2100">
+<input type="number" id="month" placeholder="MM" min="1" max="12">
+<input type="number" id="day" placeholder="DD" min="1" max="31">
+<br>
+<button onclick="calculateAge()">Calculate Age</button>
+
+<div id="result"></div>
+
+<script>
+// Function to create confetti
+function createConfetti() {
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.animationDuration = (2 + Math.random()*2) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+    }
+}
+
+function calculateAge() {
+    const year = parseInt(document.getElementById("year").value);
+    const month = parseInt(document.getElementById("month").value);
+    const day = parseInt(document.getElementById("day").value);
+    const today = new Date();
+
+    if (!year || !month || !day) {
+        alert("Please enter a valid date!");
+        return;
+    }
+
+    let ageYears = today.getFullYear() - year;
+    let ageMonths = today.getMonth() + 1 - month;
+    let ageDays = today.getDate() - day;
+
+    if (ageDays < 0) {
+        ageMonths -= 1;
+        ageDays += 30;
+    }
+    if (ageMonths < 0) {
+        ageYears -= 1;
+        ageMonths += 12;
+    }
+
+    const totalMonths = ageYears * 12 + ageMonths;
+    const totalDays = Math.floor((today - new Date(year, month - 1, day)) / (1000*60*60*24));
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "Calculating your age...";
+
+    // Countdown effect
+    let countdown = 3;
+    const interval = setInterval(() => {
+        resultDiv.innerHTML = `Calculating your age: ${countdown}...`;
+        countdown--;
+        if (countdown < 0) {
+            clearInterval(interval);
+            resultDiv.innerHTML = `<strong>Your Age:</strong><br>
+                ${ageYears} years<br>
+                ${totalMonths} months<br>
+                ${totalDays} days`;
+            createConfetti(); // Trigger confetti when result shows
+        }
+    }, 500);
+}
+</script>
+
+</body>
+</html>
